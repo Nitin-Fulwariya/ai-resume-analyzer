@@ -1,5 +1,6 @@
 from fastapi import FastAPI, UploadFile, File, Form, HTTPException
 from fastapi.responses import JSONResponse
+from fastapi.middleware.cors import CORSMiddleware
 from services.parser_service import extract_text_from_pdf
 from services.rag_service import index_resume, query_resume
 from services.llm_service import analyze_resume_with_llm
@@ -10,6 +11,14 @@ app = FastAPI(
     title="AI Resume Analyzer API",
     description="Upload a resume and a job description to get ATS scoring, skill gap analysis, and improvement suggestions.",
     version="1.0.0"
+)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"], # For production, you should restrict this to your frontend URL
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
 )
 
 @app.get("/")
